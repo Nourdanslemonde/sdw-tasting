@@ -1,0 +1,319 @@
+<meta charset="utf-8">
+<title>시음회 카드 · 4종</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --card-w:95mm;
+    --card-h:95mm;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#f4f2ee;}
+  body{
+    font-family:'Gaegu','Nanum Pen Script','나눔손글씨 펜','HY견고딕',sans-serif;
+    color:var(--ink);
+  }
+
+  .sheet{
+    width:210mm; min-height:297mm;
+    margin:0 auto; padding:9mm 8mm;
+    background:#fff;
+    display:flex; flex-wrap:wrap;
+    align-content:flex-start;
+    gap:5mm;
+  }
+
+  .card{
+    width:var(--card-w); height:var(--card-h);
+    border:1px dashed #cfcfcf;
+    padding:6mm 6mm 5mm;
+    display:flex; flex-direction:column;
+    position:relative;
+    background:#fff;
+    overflow:hidden;
+  }
+  /* 링 펀치 자리 */
+  .card::before{
+    content:''; position:absolute; top:4.5mm; left:50%;
+    transform:translateX(-50%);
+    width:4mm; height:4mm; border-radius:50%;
+    border:1px dashed #d8d8d8;
+  }
+
+  .kw{
+    font-family:'Gaegu',sans-serif;
+    font-weight:700;
+    font-size:19mm; line-height:.95;
+    letter-spacing:-.02em;
+    margin:5mm 0 0;
+  }
+  .kw small{font-size:.42em; vertical-align:super; margin-left:.5mm;}
+
+  .art{ flex:1; display:flex; align-items:center; justify-content:center; margin:1mm 0;}
+  .art svg{width:100%; height:100%; max-height:34mm;}
+
+  .copy{
+    font-size:5.4mm; line-height:1.45;
+    white-space:pre-line;
+    margin-bottom:1mm;
+  }
+  .who{
+    font-size:3.6mm; color:#8a8a8a;
+    border-top:1px solid #e6e6e6; padding-top:1.5mm;
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+
+  /* ---- 뒷면 ---- */
+  .back{ justify-content:flex-start; }
+  .back h3{
+    font-size:6mm; margin:4mm 0 1mm; font-weight:700;
+    font-family:'Gaegu',sans-serif;
+  }
+  .back .sub{font-size:3.6mm;color:#888;margin-bottom:2.5mm;}
+  .wines{font-size:3.9mm; line-height:1.5; flex:1;}
+  .wines .w{
+    display:flex; justify-content:space-between; gap:2mm;
+    padding:.9mm 0; border-bottom:1px dotted #e8e8e8;
+  }
+  .wines .w b{font-weight:400;}
+  .wines .w span{color:#999; white-space:nowrap;}
+  .note{font-size:3.3mm;color:#a0a0a0;line-height:1.4;margin-top:1.5mm;}
+  .qr{display:flex;align-items:center;gap:2.5mm;margin-top:2mm;}
+  .qr img{width:17mm;height:17mm;}
+  .qr div{font-size:3.4mm;color:#777;line-height:1.35;}
+
+  @media print{
+    html,body{background:#fff;}
+    .sheet{margin:0;padding:9mm 8mm;page-break-after:always;}
+    .card{border:1px dashed #e3e3e3;}
+    @page{size:A4;margin:0;}
+  }
+</style>
+
+<!-- 손그림 느낌: 경계를 미세하게 흔든다 -->
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough">
+    <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="rough2">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="19" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- ============ 앞면 ============ -->
+<div class="sheet">
+
+  <!-- A.Bergère : 139개의 밭 -->
+  <div class="card">
+    <div class="kw">139</div>
+    <div class="art">
+      <svg viewBox="0 0 220 120" fill="none" filter="url(#rough)">
+        <g stroke="#1a1a1a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 밭 격자 -->
+          <rect x="14" y="26" width="30" height="24" rx="2"/>
+          <rect x="50" y="26" width="30" height="24" rx="2"/>
+          <rect x="86" y="26" width="30" height="24" rx="2"/>
+          <rect x="122" y="26" width="30" height="24" rx="2"/>
+          <rect x="158" y="26" width="30" height="24" rx="2"/>
+          <rect x="14" y="56" width="30" height="24" rx="2"/>
+          <rect x="50" y="56" width="30" height="24" rx="2"/>
+          <rect x="122" y="56" width="30" height="24" rx="2"/>
+          <rect x="158" y="56" width="30" height="24" rx="2"/>
+          <!-- 골라낸 밭 -->
+          <rect x="86" y="56" width="30" height="24" rx="2" fill="#f6d76b" stroke-width="2.6"/>
+          <!-- 포도알 -->
+          <circle cx="97" cy="66" r="3.1" fill="#8e6bb5" stroke="none"/>
+          <circle cx="105" cy="66" r="3.1" fill="#8e6bb5" stroke="none"/>
+          <circle cx="101" cy="72" r="3.1" fill="#8e6bb5" stroke="none"/>
+          <!-- 표시 화살표 -->
+          <path d="M101 94 L101 84 M97 88 L101 84 L105 88"/>
+          <!-- 이랑 -->
+          <path d="M18 33 L40 33 M18 39 L40 39 M54 33 L76 33 M54 39 L76 39
+                   M126 33 L148 33 M126 39 L148 39 M162 33 L184 33 M162 39 L184 39
+                   M18 63 L40 63 M18 69 L40 69 M54 63 L76 63 M54 69 L76 69
+                   M126 63 L148 63 M126 69 L148 69 M162 63 L184 63 M162 69 L184 69
+                   M90 33 L112 33 M90 39 L112 39" stroke-width="1.2" opacity=".55"/>
+        </g>
+      </svg>
+    </div>
+    <div class="copy">밭이 139개.
+전부 따로따로 담가봤대요.
+4년 동안.
+…그래서 뭐가 제일 맛있었냐면요,</div>
+    <div class="who"><span>A. BERGÈRE</span><span>샹파뉴 · 프랑스</span></div>
+  </div>
+
+  <!-- Fleur de Miraval : 95% -->
+  <div class="card">
+    <div class="kw">95<small>%</small></div>
+    <div class="art">
+      <svg viewBox="0 0 220 120" fill="none" filter="url(#rough2)">
+        <g stroke="#1a1a1a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 백악 언덕 -->
+          <path d="M12 84 Q52 52 92 84" stroke-width="1.6" opacity=".5"/>
+          <path d="M64 84 Q104 46 150 84" stroke-width="1.6" opacity=".5"/>
+          <!-- 플루트 잔 -->
+          <path d="M96 26 L100 66 Q110 74 120 66 L124 26 Z" fill="#f7d7de"/>
+          <path d="M110 74 L110 96"/>
+          <path d="M96 96 L124 96"/>
+          <path d="M96 26 L124 26"/>
+          <!-- 기포 -->
+          <circle cx="106" cy="52" r="1.7" fill="#1a1a1a" stroke="none"/>
+          <circle cx="114" cy="44" r="1.5" fill="#1a1a1a" stroke="none"/>
+          <circle cx="109" cy="36" r="1.3" fill="#1a1a1a" stroke="none"/>
+          <circle cx="116" cy="58" r="1.3" fill="#1a1a1a" stroke="none"/>
+          <!-- 선글라스 (셀럽 농담) -->
+          <g stroke-width="2">
+            <path d="M150 40 h13 v9 q0 4 -6.5 4 t-6.5 -4 z" fill="#1a1a1a"/>
+            <path d="M170 40 h13 v9 q0 4 -6.5 4 t-6.5 -4 z" fill="#1a1a1a"/>
+            <path d="M163 43 h7"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="copy">네, 그 브래드 피트 맞아요.
+근데 그 얘기 먼저 하면
+좀 서운해할 것 같아요.
+포도는 르 메닐 그랑 크뤼 95%거든요.</div>
+    <div class="who"><span>FLEUR DE MIRAVAL</span><span>샹파뉴 · 프랑스</span></div>
+  </div>
+
+  <!-- Odyssée : 319 -->
+  <div class="card">
+    <div class="kw">319</div>
+    <div class="art">
+      <svg viewBox="0 0 220 120" fill="none" filter="url(#rough)">
+        <g stroke="#1a1a1a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 길 -->
+          <path d="M10 96 Q60 88 96 74 T196 44" stroke-dasharray="6 6" stroke-width="1.8" opacity=".65"/>
+          <!-- 지나온 마을 -->
+          <g opacity=".45" stroke-width="1.8">
+            <path d="M26 84 l9 -8 l9 8 v10 h-18 z"/>
+            <path d="M62 76 l9 -8 l9 8 v10 h-18 z"/>
+            <path d="M100 66 l9 -8 l9 8 v10 h-18 z"/>
+          </g>
+          <!-- 올해 마을 -->
+          <path d="M140 58 l11 -10 l11 10 v12 h-22 z" fill="#f6d76b" stroke-width="2.6"/>
+          <path d="M147 64 h8 v6 h-8 z" stroke-width="1.5"/>
+          <!-- 깃발 -->
+          <path d="M151 48 L151 32"/>
+          <path d="M151 32 L167 37 L151 42" fill="#e0745f" stroke-width="1.8"/>
+          <!-- 앞으로 갈 마을 -->
+          <g opacity=".28" stroke-dasharray="3 3" stroke-width="1.8">
+            <path d="M178 48 l8 -7 l8 7 v9 h-16 z"/>
+          </g>
+          <text x="186" y="80" font-family="Gaegu,sans-serif" font-size="11" fill="#9a9a9a" stroke="none">…</text>
+        </g>
+      </svg>
+    </div>
+    <div class="copy">샹파뉴에 마을이 319개래요.
+1년에 딱 한 곳씩 갈 거래요.
+다 돌면 319년…
+올해는 마뢰이 쉬르 아이, 3,504병.</div>
+    <div class="who"><span>ODYSSÉE 319</span><span>샹파뉴 · 프랑스</span></div>
+  </div>
+
+  <!-- Verónica Ortega : 11.2도 -->
+  <div class="card">
+    <div class="kw">11.2<small>°</small></div>
+    <div class="art">
+      <svg viewBox="0 0 220 120" fill="none" filter="url(#rough2)">
+        <g stroke="#1a1a1a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 산 -->
+          <path d="M14 90 L52 44 L78 74 L98 56 L128 90 Z" stroke-width="1.8" opacity=".5"/>
+          <!-- 늙은 포도나무 -->
+          <path d="M158 92 L158 66"/>
+          <path d="M158 72 Q146 62 140 50 M158 70 Q172 60 180 50 M158 78 Q168 72 176 68"/>
+          <path d="M150 92 q8 4 16 0" stroke-width="1.6"/>
+          <!-- 잔 (옅은 레드) -->
+          <path d="M40 56 q0 18 14 20 q14 -2 14 -20 z" fill="#efb3ae"/>
+          <path d="M54 76 L54 92 M44 92 L64 92"/>
+          <path d="M40 56 L68 56"/>
+          <!-- 온도 표시 -->
+          <g stroke-width="1.7" opacity=".8">
+            <path d="M92 34 L100 34 M96 30 L96 38"/>
+            <path d="M104 34 q6 -6 12 0" />
+          </g>
+          <circle cx="140" cy="34" r="4.5" stroke-width="1.7"/>
+          <path d="M140 29.5 v-4 M140 38.5 v4 M135.5 34 h-4 M144.5 34 h4" stroke-width="1.4" opacity=".6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="copy">로마네 콩티에서 일하다가
+스페인 산골로 가버린 사람.
+100년 된 밭에서 만든 레드인데
+11.2도밖에 안 돼요. 차갑게 드세요.</div>
+    <div class="who"><span>VERÓNICA ORTEGA</span><span>비에르소 · 스페인</span></div>
+  </div>
+
+</div>
+
+
+<!-- ============ 뒷면 (앞면과 같은 순서 · 양면인쇄 시 좌우반전 주의) ============ -->
+<div class="sheet">
+
+  <div class="card back">
+    <h3>A. Bergère</h3>
+    <div class="sub">1848년부터 5대 · 가족 포도밭만 쓰는 RM</div>
+    <div class="wines">
+      <div class="w"><b>Les Peignottes Extra Brut 2017</b><span>오제 GC</span></div>
+      <div class="w"><b>Les Vignes de Nuit Extra Brut 2019</b><span>샤르도네</span></div>
+      <div class="w"><b>Le Clos Extra Brut 2018</b><span>뫼니에</span></div>
+      <div class="w"><b>Terres Blanches BdB Brut Nature</b><span>도사지 0</span></div>
+    </div>
+    <div class="note">139개 구획을 2014~2018년 전부 따로 양조한 뒤,
+그 데이터로 최상 구획만 골라 만든 싱글 플롯 레인지.
+Les Peignottes는 1920년 식재분 포함 · 3,376병.</div>
+    <div class="qr"><img src="qr/bergere.png" alt="QR"><div>QR을 찍으면<br>와인별 상세와 가격</div></div>
+  </div>
+
+  <div class="card back">
+    <h3>Fleur de Miraval</h3>
+    <div class="sub">로제만 만드는 샴페인 메종 · 2020년 출시</div>
+    <div class="wines">
+      <div class="w"><b>Petite Fleur Rosé (BA19)</b><span>NV</span></div>
+    </div>
+    <div class="note">코트 데 블랑 르 메닐 쉬르 오제 그랑 크뤼 샤르도네 95%
++ 피노 누아 5%(세니에). 도사지 4.5g/L.
+Champagne Pierre Péters 6대 당주 로돌프 페테르가 양조.
+Wine Spectator 93점 · 2023 Top 100 #99위.
+★★★ Le Calandre(이탈리아) 와인리스트 등재 — €202.</div>
+    <div class="qr"><img src="qr/miraval.png" alt="QR"><div>QR을 찍으면<br>와인별 상세와 가격</div></div>
+  </div>
+
+  <div class="card back">
+    <h3>Odyssée 319</h3>
+    <div class="sub">아비즈 · 올리비에 봉빌과 페르디낭 뤼엘</div>
+    <div class="wines">
+      <div class="w"><b>Jour 4, Mareuil sur Aÿ</b><span>3,504병</span></div>
+      <div class="w"><b>Grand Cru Millésime 2017 BdB</b><span>도사지 2g</span></div>
+      <div class="w"><b>Odyssée Rosé</b><span>샤르도네 90%</span></div>
+      <div class="w"><b>Grand Cru Brut Blanc de Blancs</b><span>아비즈</span></div>
+    </div>
+    <div class="note">코트 데 블랑에서 4대째 샤르도네를 다뤄온 봉빌 가문이
+아비즈에서 시작한 소량 프로젝트. 연 7~8만 병.
+Jour 4는 피노 누아 65% — 이 집이 낸 뜻밖의 큐베.
+Gault&amp;Millau 87~90점.</div>
+    <div class="qr"><img src="qr/odyssee.png" alt="QR"><div>QR을 찍으면<br>와인별 상세와 가격</div></div>
+  </div>
+
+  <div class="card back">
+    <h3>Verónica Ortega</h3>
+    <div class="sub">비에르소 · 2010년 첫 빈티지</div>
+    <div class="wines">
+      <div class="w"><b>Kinki 2023</b><span>필드 블렌드</span></div>
+    </div>
+    <div class="note">코브라나 750m 고지, 분해된 블루 슬레이트.
+적포도와 청포도를 한 밭에서 같이 수확해 함께 발효(전방 100%),
+800L 점토 앰포라에서 8~9개월. 수령 70년 이상.
+Tim Atkin MW 93점(2019 빈티지).
+14~16도로 살짝 차게 서빙 권장.</div>
+    <div class="qr"><img src="qr/ortega.png" alt="QR"><div>QR을 찍으면<br>와인별 상세와 가격</div></div>
+  </div>
+
+</div>

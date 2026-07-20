@@ -1,0 +1,420 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>시음회 · 와인 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Serif+KR:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#12100e; --card:#1c1917; --line:#312b27;
+    --ink:#efe9e2; --dim:#9c918a; --gold:#c8a561; --rose:#d99a8f;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:'Noto Serif KR',serif; -webkit-text-size-adjust:100%;}
+  body{padding:0 0 60px;}
+  a{color:inherit;}
+
+  header{padding:34px 22px 20px;border-bottom:1px solid var(--line);}
+  header .kicker{font-family:'Gaegu',sans-serif;color:var(--gold);font-size:15px;letter-spacing:.06em;}
+  header h1{font-size:23px;font-weight:500;margin:8px 0 6px;line-height:1.35;}
+  header p{color:var(--dim);font-size:13.5px;line-height:1.65;margin:0;font-weight:300;}
+
+  nav{display:flex;gap:8px;overflow-x:auto;padding:14px 22px;
+    border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch;}
+  nav a{flex:0 0 auto;font-family:'Gaegu',sans-serif;font-size:15px;
+    padding:7px 13px;border:1px solid var(--line);border-radius:20px;
+    text-decoration:none;color:var(--dim);white-space:nowrap;}
+
+  .house{padding:30px 22px 6px;scroll-margin-top:12px;}
+  .house .kw{font-family:'Gaegu',sans-serif;font-weight:700;font-size:44px;
+    line-height:1;color:var(--gold);}
+  .house .kw small{font-size:.42em;vertical-align:super;}
+  .house h2{font-size:20px;font-weight:500;margin:8px 0 3px;}
+  .house .loc{color:var(--dim);font-size:12.5px;margin-bottom:14px;}
+  .house .story{font-size:14.5px;line-height:1.85;font-weight:300;color:#ddd4cc;}
+  .house .story b{color:var(--ink);font-weight:500;}
+
+  .badge{display:inline-block;font-family:'Gaegu',sans-serif;font-size:13.5px;
+    padding:4px 10px;border-radius:4px;margin:10px 6px 0 0;
+    background:#241f1b;border:1px solid var(--line);color:var(--gold);}
+  .badge.none{color:#6f6862;}
+
+  .mkt{display:flex;gap:10px;margin:16px 0 4px;}
+  .mkt div{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;}
+  .mkt .t{font-family:'Gaegu',sans-serif;font-size:13px;color:var(--dim);margin-bottom:3px;}
+  .mkt .v{font-size:13px;line-height:1.55;font-weight:300;}
+
+  .wine{margin:16px 22px;border:1px solid var(--line);border-radius:10px;
+    background:var(--card);padding:17px 16px;scroll-margin-top:12px;}
+  .wine h3{font-size:16px;font-weight:500;margin:0 0 3px;line-height:1.4;}
+  .wine .en{color:var(--dim);font-size:11.5px;margin-bottom:11px;letter-spacing:.02em;}
+  .spec{display:grid;grid-template-columns:56px 1fr;gap:5px 10px;font-size:13px;
+    font-weight:300;line-height:1.6;margin-bottom:11px;}
+  .spec dt{color:var(--dim);}
+  .spec dd{margin:0;}
+  .tn{font-size:13.5px;line-height:1.8;font-weight:300;color:#ded5cd;
+    border-left:2px solid var(--line);padding-left:11px;margin:0 0 11px;}
+  .flag{font-size:12px;color:#8a7f78;line-height:1.6;font-weight:300;}
+  .flag b{color:#b5a79c;font-weight:500;}
+
+  /* 가격 게이트 */
+  .price{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;}
+  .locked button{width:100%;padding:11px;border-radius:7px;cursor:pointer;
+    background:#241f1b;border:1px solid var(--line);color:var(--gold);
+    font-family:'Gaegu',sans-serif;font-size:15px;}
+  .prices{display:none;}
+  .unlocked .prices{display:block;}
+  .unlocked .locked{display:none;}
+  .prow{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;font-size:14px;}
+  .prow .lab{color:var(--dim);font-size:12.5px;}
+  .prow .num{font-family:'Gaegu',sans-serif;font-size:19px;}
+  .prow.main .num{color:var(--gold);}
+  .pnote{font-size:11.5px;color:#7d736c;margin-top:6px;line-height:1.55;}
+
+  dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);
+    color:var(--ink);padding:22px 20px;width:min(320px,86vw);}
+  dialog::backdrop{background:rgba(0,0,0,.72);}
+  dialog h4{margin:0 0 6px;font-size:16px;font-weight:500;}
+  dialog p{margin:0 0 14px;font-size:12.5px;color:var(--dim);line-height:1.6;font-weight:300;}
+  dialog input{width:100%;padding:11px;font-size:21px;text-align:center;letter-spacing:.32em;
+    background:#12100e;border:1px solid var(--line);border-radius:7px;color:var(--ink);
+    font-family:'Gaegu',sans-serif;}
+  dialog .err{color:var(--rose);font-size:12px;min-height:16px;margin:7px 0 0;}
+  dialog .btns{display:flex;gap:8px;margin-top:12px;}
+  dialog button{flex:1;padding:10px;border-radius:7px;cursor:pointer;
+    font-family:'Gaegu',sans-serif;font-size:15px;
+    background:#241f1b;border:1px solid var(--line);color:var(--ink);}
+  dialog button.ok{background:var(--gold);border-color:var(--gold);color:#12100e;}
+
+  footer{margin:34px 22px 0;padding-top:18px;border-top:1px solid var(--line);
+    color:#6f6862;font-size:11.5px;line-height:1.75;font-weight:300;}
+</style>
+
+<header>
+  <div class="kicker">오늘의 시음</div>
+  <h1>아직 가이드가<br>따라오지 못한 생산자들</h1>
+  <p>샹파뉴 세 곳과 비에르소 한 곳. 네 곳 모두 본토의 평론은 얇지만,
+     밭과 사람에서 답이 나오는 집들입니다.</p>
+</header>
+
+<nav>
+  <a href="#bergere">A. Bergère</a>
+  <a href="#miraval">Fleur de Miraval</a>
+  <a href="#odyssee">Odyssée 319</a>
+  <a href="#ortega">Verónica Ortega</a>
+</nav>
+
+<!-- ================= A. BERGÈRE ================= -->
+<section class="house" id="bergere">
+  <div class="kw">139</div>
+  <h2>A. Bergère</h2>
+  <div class="loc">샹파뉴 · 발레 뒤 프티 모랭 / 코트 데 블랑</div>
+  <div class="story">
+    1848년부터 5대째 이어온 <b>RM</b>(가족 포도밭 포도만으로 만드는 그로워)입니다.
+    2014년 랭스에서 양조학 국가디플롬(DNO)을 딴 직후 합류한 5대 <b>아드리앙 베르제르</b>는
+    이듬해 프랑스 매체에 <b>샹파뉴 최연소 셰프 드 카브</b>로 소개됐습니다.
+    그가 한 일은 단순합니다. <b>2014년부터 2018년까지 139개 구획을 전부 따로 양조</b>했습니다.
+    4년치 데이터가 쌓인 뒤에야 어느 밭이 특별한지 역산해서, 지금의 싱글 플롯 레인지가 나왔습니다.
+    싱글 플롯이 컨셉이 아니라 결과인 셈입니다.
+    오크는 합류 첫해에 도입했는데, 본인 표현으로는 “풍미가 아니라 구조를 위해”서입니다.
+  </div>
+  <div class="mkt">
+    <div><div class="t">미국</div><div class="v">Grand Cru Selections 수입.
+      Flatiron 등 그로워 전문점 중심. Decanter 필자가 약 80종 블랑 드 블랑 블라인드에서 최상위권으로 기록.</div></div>
+    <div><div class="t">프랑스</div><div class="v">유통은 넓지만 주요 가이드 평론은 확인되지 않음.
+      에페르네 부티크 기반의 존재감.</div></div>
+  </div>
+  <span class="badge none">미슐랭 3스타 온리스트 없음</span>
+</section>
+
+<div class="wine" id="FRAE011">
+  <h3>레 뻬뇨뜨 엑스트라 브뤼 2017</h3>
+  <div class="en">Les Peignottes Extra Brut 2017</div>
+  <dl class="spec">
+    <dt>밭</dt><dd>오제(Oger) 그랑 크뤼 단일 포도밭 · 코트 데 블랑</dd>
+    <dt>품종</dt><dd>샤르도네 100%</dd>
+    <dt>양조</dt><dd>1920년 식재 100년+ 올드 바인 80% + 평균 40년+ · 도사지 0g/L</dd>
+    <dt>도수</dt><dd>12.5%</dd>
+  </dl>
+  <p class="tn">풍부하고 강렬한 꽃향기로 시작해 배·사과의 과실향으로 이어집니다.
+    섬세하고 구조감이 뛰어나며 드라이하게, 상큼한 피니시로 마무리되는 그랑 크뤼.</p>
+  <p class="flag">연성 치즈 · 식전주 · 해산물 · 생선 요리 &nbsp;/&nbsp; 총 3,376병</p>
+  <div class="price" data-hotel="182000" data-consumer="286000"></div>
+</div>
+
+<div class="wine" id="FRAE012">
+  <h3>레 빈느 드 뉘 엑스트라 브뤼 2019</h3>
+  <div class="en">Les Vignes de Nuit Extra Brut 2019</div>
+  <dl class="spec">
+    <dt>밭</dt><dd>발레 뒤 프티 모랭 싱글 플롯 · 실렉스 토양</dd>
+    <dt>품종</dt><dd>샤르도네 100%</dd>
+    <dt>양조</dt><dd>50년+ 올드 바인 · 도사지 1g/L</dd>
+    <dt>도수</dt><dd>12.5%</dd>
+  </dl>
+  <p class="tn">흰 꽃·노란 자두·살구·복숭아 향에 꿀과 허니서클이 복합성을 더합니다.
+    복숭아와 시트러스의 싱그러운 과실향이 미네랄리티와 함께 길고 상큼한 여운으로 이어집니다.</p>
+  <p class="flag">생선회 · 해산물 플래터 · 봉골레 · 해물찜</p>
+  <div class="price" data-hotel="158000" data-consumer="248000"></div>
+</div>
+
+<div class="wine" id="FRAE010">
+  <h3>르 끌로 엑스트라 브뤼 2018</h3>
+  <div class="en">Le Clos Extra Brut 2018</div>
+  <dl class="spec">
+    <dt>밭</dt><dd>페르브리앙주 싱글 플롯 · 모래 진흙 토양</dd>
+    <dt>품종</dt><dd>뫼니에 100%</dd>
+    <dt>양조</dt><dd>50년+ 올드 바인 · 도사지 2g/L</dd>
+    <dt>도수</dt><dd>12.5%</dd>
+  </dl>
+  <p class="tn">잘 익은 배·사과향이 달콤하게 올라오고 잔잔한 꽃향기가 어우러집니다.
+    섬세하고 구조감이 훌륭하며, 모래 진흙 토양이 주는 산도가 상쾌한 여운으로 이어집니다.</p>
+  <p class="flag">푸아그라 · 닭 요리 · 오리 · 버섯 리소토 &nbsp;/&nbsp; 아드리앙이 할아버지 알베르의 노트를 보고 되살린 큐베</p>
+  <div class="price" data-hotel="145000" data-consumer="227000"></div>
+</div>
+
+<div class="wine" id="FRAE004">
+  <h3>블랑 드 블랑 브뤼 나튀르 떼르 블랑쉬</h3>
+  <div class="en">Blanc de Blancs Brut Nature Terres Blanches NV</div>
+  <dl class="spec">
+    <dt>밭</dt><dd>실렉스(Silex) 떼르 블랑쉬</dd>
+    <dt>품종</dt><dd>샤르도네 100%</dd>
+    <dt>양조</dt><dd>도사지 0g/L · 베이스 2020 · 단일 빈티지지만 NV로 출시</dd>
+    <dt>도수</dt><dd>12.5%</dd>
+  </dl>
+  <p class="tn">밝고 투명한 컬러. 뚜렷한 꽃향기와 상큼한 레몬향이 지배적입니다.
+    미네랄리티와 뛰어난 산도가 상쾌한 느낌을 주는 제로 도사지 큐베.</p>
+  <p class="flag">해산물 플래터 · 새우 · 랍스터 · 봉골레</p>
+  <div class="price" data-hotel="99000" data-consumer="154000"></div>
+</div>
+
+<!-- ================= FLEUR DE MIRAVAL ================= -->
+<section class="house" id="miraval">
+  <div class="kw">95<small>%</small></div>
+  <h2>Fleur de Miraval</h2>
+  <div class="loc">샹파뉴 · 코트 데 블랑 (르 메닐 쉬르 오제)</div>
+  <div class="story">
+    로제만 만드는 샴페인 메종입니다. 2020년 출시.
+    창업 주체가 셋인데 <b>Champagne Pierre Péters</b>, 론의 <b>페랑 가문</b>, 그리고 <b>졸리-피트</b>입니다.
+    메종 소재지가 피에르 페테르의 르 메닐 셀러이고,
+    양조는 <b>Champagne Pierre Péters 6대 당주 로돌프 페테르</b>가 맡습니다.
+    그는 이 프로젝트 이전에 이미 코트 데 블랑 숙성형 그랑 크뤼 샤르도네로 명성을 세운 사람입니다.
+    셀럽 자본이 실제 그랑 크뤼 자산에 결합된 구조이지, 라벨을 빌려준 와인이 아닙니다.
+  </div>
+  <div class="mkt">
+    <div><div class="t">미국</div><div class="v">평가가 두텁습니다. Wine Spectator 93점,
+      2023 Top 100 <b>#99위</b>, James Suckling 94점. 2024년 아카데미 공식 서빙 샴페인.</div></div>
+    <div><div class="t">프랑스</div><div class="v">주요 가이드 수록이 확인되지 않습니다.
+      2020년 설립·연 1.5~2만 병 소량이라 편입이 이른 단계입니다.</div></div>
+  </div>
+  <span class="badge">★★★ Le Calandre (이탈리아) 온리스트 · €202</span>
+  <span class="badge">★★★ Alain Ducasse at the Dorchester (런던) · 플래그십 £570</span>
+</section>
+
+<div class="wine" id="FRMR005">
+  <h3>프티 플뢰르 로제 (BA19)</h3>
+  <div class="en">Petite Fleur de Miraval Rosé NV</div>
+  <dl class="spec">
+    <dt>밭</dt><dd>르 메닐 쉬르 오제 그랑 크뤼 중심 + 베르튀 프르미에 크뤼</dd>
+    <dt>품종</dt><dd>샤르도네 95% · 피노 누아 5%(세니에)</dd>
+    <dt>양조</dt><dd>2019 베이스 중심 + 그랑 크뤼 샤르도네 리저브 · 도사지 4.5g/L · 데고르주망 2022.05</dd>
+    <dt>도수</dt><dd class="flag">확인 필요</dd>
+  </dl>
+  <p class="tn">모란과 산사나무를 떠올리게 하는 봄꽃 부케에 라즈베리·레드커런트가 받쳐줍니다.
+    밝고 즙이 풍부하며, 레몬 시트러스 산미가 윤곽을 잡고 루비 자몽과 탄제린의 생동감이 이어집니다.
+    백악 특유의 질감과 짠맛을 띤 미네랄 뉘앙스로 마무리됩니다.</p>
+  <p class="flag">훈제연어 샐러드 · 그릭 샐러드 · 초밥 · 콜드컷
+    &nbsp;/&nbsp; <b>세컨 레이블입니다.</b> 등급 하락이 아니라 스타일 분화 —
+    플래그십은 리저브 중심으로 복합성을, 이 큐베는 최근 빈티지 비중을 높여 프레시함을 노립니다.</p>
+  <div class="price" data-hotel="178000" data-consumer="279000"></div>
+</div>
+
+<!-- ================= ODYSSÉE ================= -->
+<section class="house" id="odyssee">
+  <div class="kw">319</div>
+  <h2>Odyssée 319</h2>
+  <div class="loc">샹파뉴 · 아비즈 (코트 데 블랑)</div>
+  <div class="story">
+    코트 데 블랑 아비즈에서 <b>4대째 샤르도네를 다뤄온 봉빌 가문</b>의 프로젝트입니다.
+    <b>올리비에 봉빌</b>과 <b>페르디낭 뤼엘</b> 두 사람이 이끕니다.
+    올리비에는 1996년 양조학 국가디플롬(DNO)을 땄고, 페르디낭은 항공공학을 하다가
+    몽펠리에 SupAgro에서 OIV 와인 매니지먼트 석사를 마치고 합류했습니다.
+    두 사람은 <b>레콜탕 마니퓔랑인 샹파뉴 프랑크 봉빌</b>도 함께 운영합니다.
+    <br><br>
+    이름의 <b>319</b>는 샹파뉴의 크뤼 마을 수입니다.
+    1년에 한 마을씩 찾아가 그 해의 큐베를 만듭니다.
+    Jour 3 벨발, <b>Jour 4 마뢰이 쉬르 아이</b>, 그리고 Jour 5·6·7이 예정돼 있습니다.
+    같은 와인은 다시 나오지 않습니다.
+  </div>
+  <div class="mkt">
+    <div><div class="t">미국</div><div class="v">Odyssée 자체는 미진출입니다.
+      다만 자매 도멘 <b>프랑크 봉빌</b>이 Rosenthal Wine Merchant를 통해 들어가 있습니다.</div></div>
+    <div><div class="t">프랑스</div><div class="v"><b>Gault&amp;Millau</b>가 큐베별로 평가합니다 —
+      밀레짐 2017 · 로제 90, Jour 4 89, 브뤼 87.</div></div>
+  </div>
+  <span class="badge none">미슐랭 3스타 온리스트 없음</span>
+</section>
+
+<div class="wine" id="FROD005">
+  <h3>주르 4, 마뢰이 쉬르 아이</h3>
+  <div class="en">Odyssée 319 Jour 4, Mareuil sur Aÿ</div>
+  <dl class="spec">
+    <dt>밭</dt><dd>마뢰이 쉬르 아이 프르미에 크뤼 · 3개 리외디(La Ronce · Trayette · La Clef)</dd>
+    <dt>품종</dt><dd>피노 누아 65% · 샤르도네 35%</dd>
+    <dt>양조</dt><dd>2021 아상블라주 · 4,000kg 전통 프레스 · 2회 사용 드미뮈이 · 32개월 쉬르 리 · 도사지 4.2g/L · 데고르주망 2024.10</dd>
+    <dt>생산</dt><dd>총 3,504병</dd>
+  </dl>
+  <p class="tn">잘 익은 과실, 은은한 스파이스, 브리오슈의 힌트가 표현력 있게 솟아오릅니다.
+    넓고 실키한 구조가 받쳐주며, 오크가 바닐라와 토스티드 헤이즐넛의 뉘앙스를 더합니다.
+    놀랍도록 긴 피니시가 염도감과 순수함으로 마무리됩니다.</p>
+  <p class="flag">1975년(Trayette)·1980년(La Ronce)·1987년(La Clef) 식재.
+    <b>코트 데 블랑 하우스가 낸 피노 누아 주도 큐베</b>라는 반전. · 도수 확인 필요</p>
+  <div class="price" data-hotel="178000" data-consumer="279000"></div>
+</div>
+
+<div class="wine" id="FROD003">
+  <h3>그랑 크뤼 밀레짐 2017 블랑 드 블랑</h3>
+  <div class="en">Odyssée 319 Grand Cru Millésime 2017 Blanc de Blancs</div>
+  <dl class="spec">
+    <dt>밭</dt><dd>아비즈 · 오제 · 르 메닐 쉬르 오제 — 그랑 크뤼 3개 마을</dd>
+    <dt>품종</dt><dd>샤르도네 100%</dd>
+    <dt>양조</dt><dd>도사지 2g/L · 6년+ 쉬르 리 · 2023년 말 데고르주망</dd>
+    <dt>빈티지</dt><dd>4월 19~20일 봄 서리로 수확량이 크게 줄어든 해</dd>
+  </dl>
+  <p class="tn">가볍게 캐러멜라이즈된 노트와 우아한 관대함이 피어오릅니다.
+    풍부하고 관능적인 감각에, 토스티하고 브리오슈를 연상시키는 2차 아로마에 단단히 뿌리내린 복합미.
+    섬세한 쌉싸름함과 긴 여운으로 마무리됩니다.</p>
+  <p class="flag">Gault&amp;Millau 90점 · 도사지 2g/L로 사실상 엑스트라 브뤼 영역 · 도수 확인 필요</p>
+  <div class="price" data-hotel="167000" data-consumer="262000"></div>
+</div>
+
+<div class="wine" id="FROD002">
+  <h3>오디세이 로제</h3>
+  <div class="en">Odyssée Rosé</div>
+  <dl class="spec">
+    <dt>밭</dt><dd>아비즈 그랑 크뤼 + 앙보네 그랑 크뤼(적포도주)</dd>
+    <dt>품종</dt><dd>샤르도네 90% · 피노 누아 10%</dd>
+    <dt>양조</dt><dd>블렌드 2020–2021 · 도사지 5g/L</dd>
+  </dl>
+  <p class="tn">프레시함과 가벼움이 먼저 열리고, 라즈베리·레드커런트·헤이즐넛의 팔레트와
+    시트러스 노트가 이어집니다. 신선하고 균형 잡힌 순수한 여운.</p>
+  <p class="flag">Gault&amp;Millau 90점 ·
+    <b>기성 레드를 사다 섞은 로제가 아닙니다.</b> 앙보네의 피에르 데튄과 함께
+    아비즈 백악질 샤르도네에 맞물리는 피노 누아 양조법을 따로 찾아냈습니다. · 도수 확인 필요</p>
+  <div class="price" data-hotel="130000" data-consumer="204000"></div>
+</div>
+
+<div class="wine" id="FROD001">
+  <h3>그랑 크뤼 브뤼 블랑 드 블랑</h3>
+  <div class="en">Odyssée Grand Cru Brut Blanc de Blancs</div>
+  <dl class="spec">
+    <dt>밭</dt><dd>아비즈 그랑 크뤼 중심(일부 크라망·오제)</dd>
+    <dt>품종</dt><dd>샤르도네 100%</dd>
+    <dt>양조</dt><dd>리저브 와인 최대 60% · 지하 매설 350hl 탱크 숙성</dd>
+  </dl>
+  <p class="tn">코트 데 블랑 특유의 성숙미와 섬세함이 긴 숙성을 거쳐 함께 드러납니다.
+    곧게 뻗는 어택이 아름다운 프레시함으로 전환되고,
+    자두와 미라벨 등 스톤 프루트가 볼륨과 길이를 더합니다.</p>
+  <p class="flag">Gault&amp;Millau 87점 ·
+    <b>도사지는 표기를 보류했습니다</b> — 테크시트(4.2g/L)와 프레젠테이션(5.8g/L)이 로트별로 달라
+    입고 로트 확인 후 확정합니다. · 도수 확인 필요</p>
+  <div class="price" data-hotel="120000" data-consumer="189000"></div>
+</div>
+
+<!-- ================= VERÓNICA ORTEGA ================= -->
+<section class="house" id="ortega">
+  <div class="kw">11.2<small>°</small></div>
+  <h2>Verónica Ortega</h2>
+  <div class="loc">스페인 · DO 비에르소 (카스티야 이 레온)</div>
+  <div class="story">
+    1978년 안달루시아 카디스에서 태어났습니다.
+    프리오라트에서 <b>다프네 글로리앙</b>(클로 에라스무스)과 <b>알바로 팔라시오스</b>와 일했고,
+    팔라시오스가 오베르 드 빌렌에게 보낸 추천서로 부르고뉴
+    <b>도멘 드 라 로마네 콩티</b>에서 일하며 수확기 이후까지 체류를 연장했습니다.
+    이어 <b>도멘 콩트 아르망</b>, 크로즈-에르미타주의 <b>도멘 로랑 콩비에</b>를 거쳤습니다.
+    프랑스에서 5년을 보낸 뒤 비에르소로 향해 <b>2010년 첫 빈티지</b>를 냈고,
+    2012년 발투이예 데 아바호에 정착했습니다.
+    <br><br>
+    20개가 넘는 소구획에 흩어진 <b>평균 수령 70년 이상</b>(일부 100년 초과)의 노령목을
+    유기농으로 경작합니다. 연간 약 40,000병. 비에르소 신세대의 기준점으로 평가받습니다.
+  </div>
+  <div class="mkt">
+    <div><div class="t">평론</div><div class="v"><b>Tim Atkin MW</b>가 Kinki 2019에 93점.
+      같은 생산자 Cal 2019 97점, Cobrana 2018 96점.</div></div>
+    <div><div class="t">영국</div><div class="v">★★★ <b>Moor Hall</b>이 같은 생산자의
+      ROC Bierzo 2019를 £100에 리스트에 올려두고 있습니다.</div></div>
+  </div>
+  <span class="badge">★★★ Moor Hall (영국) 온리스트 · 동일 생산자 다른 큐베</span>
+</section>
+
+<div class="wine" id="ESVO004">
+  <h3>킨키 2023</h3>
+  <div class="en">Verónica Ortega, Kinki 2023</div>
+  <dl class="spec">
+    <dt>밭</dt><dd>코브라나(비에르소 알토) 750m · 분해된 블루 슬레이트 + 적점토</dd>
+    <dt>품종</dt><dd>필드 블렌드 — 멘시아 주품종에 청포도 25~30%를 함께 심고 함께 발효</dd>
+    <dt>양조</dt><dd>전방 100% · 5,000L 개방형 목재통 공동발효 · 800L 점토 앰포라 8~9개월 · 최소 아황산</dd>
+    <dt>도수</dt><dd>11~12%대 <span class="flag">(2023 공식 수치 확인 필요)</span></dd>
+  </dl>
+  <p class="tn">매우 옅은 루비에서 짙은 로제 사이의 톤.
+    야생 딸기·산딸기·레드커런트·석류가 투명하게 드러나고 정향 계열 향신료와 검은 후추가 따릅니다.
+    가볍고 유동적이며 타닌은 곱고, 날카로운 산도가 중심을 잡습니다.</p>
+  <p class="flag"><b>14~16도로 살짝 차게 서빙하세요.</b>
+    저알코올·저타닌·고산도라 붉은살 생선회, 간장 양념, 오리, 하몽, 버섯 파스타까지 넓게 갑니다.
+    DO 내에서 가장 늦게 익는 구역이라 계곡 바닥보다 10~15일 늦게 수확합니다.
+    &nbsp;/&nbsp; 페어링은 스타일 기반 제안이며 생산자 공식 권장이 아닙니다.</p>
+  <div class="price" data-hotel="77000" data-consumer="121000"></div>
+</div>
+
+<footer>
+  가격은 신동와인 기준가이며 거래처별 할인 조건에 따라 실제 청구가는 달라집니다.<br>
+  “확인 필요”로 표시된 항목은 공급사 회신 후 확정됩니다. 추정치를 넣지 않았습니다.<br>
+  문의는 담당 브랜드 매니저에게 부탁드립니다.
+</footer>
+
+<dialog id="gate">
+  <h4>가격 보기</h4>
+  <p>업장 공급가와 소비자가를 확인하려면 현장 안내 카드의 네 자리 번호를 입력하세요.</p>
+  <input id="pin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+  <div class="err" id="err"></div>
+  <div class="btns">
+    <button onclick="gate.close()">닫기</button>
+    <button class="ok" onclick="tryPin()">확인</button>
+  </div>
+</dialog>
+
+<script>
+const HASH = "33afd662cef42c907d9b9a13796a954d5c9675b7c6f1e3f92914df1bcc79929b";
+const KEY  = "tasting-unlocked-2026";
+const won  = n => Number(n).toLocaleString("ko-KR");
+
+document.querySelectorAll(".price").forEach(el=>{
+  const h = el.dataset.hotel, c = el.dataset.consumer;
+  el.innerHTML =
+    `<div class="locked"><button>가격 보기</button></div>
+     <div class="prices">
+       <div class="prow main"><span class="lab">업장 공급가</span><span class="num">${won(h)}</span></div>
+       <div class="prow"><span class="lab">소비자가</span><span class="num">${won(c)}</span></div>
+       <div class="pnote">기준가입니다. 거래처별 할인 조건에 따라 실제 청구가는 달라집니다.</div>
+     </div>`;
+  el.querySelector("button").onclick = () => { document.getElementById("gate").showModal(); };
+});
+
+async function sha(s){
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+function unlock(){ document.querySelectorAll(".price").forEach(e=>e.classList.add("unlocked")); }
+
+async function tryPin(){
+  const v = document.getElementById("pin").value.trim();
+  if(await sha(v) === HASH){
+    localStorage.setItem(KEY,"1"); unlock(); document.getElementById("gate").close();
+  } else {
+    document.getElementById("err").textContent = "번호가 맞지 않습니다.";
+  }
+}
+document.getElementById("pin").addEventListener("keydown", e=>{ if(e.key==="Enter") tryPin(); });
+if(localStorage.getItem(KEY)==="1") unlock();
+</script>
