@@ -52,8 +52,12 @@
   }
   .kw small{font-size:.42em; vertical-align:super; margin-left:.5mm;}
 
-  .art{ flex:1; display:flex; align-items:center; justify-content:center; margin:1mm 0;}
+  .art{ flex:1; display:flex; align-items:center; justify-content:center; margin:1mm 0;
+        position:relative; min-height:0;}
   .art svg{width:100%; height:100%; max-height:34mm;}
+  /* 생성 이미지가 들어오면 SVG 대신 그걸 쓴다 */
+  .art img{max-width:100%; max-height:36mm; object-fit:contain;}
+  .art:has(img) svg{display:none;}
 
   .copy{
     font-size:5.4mm; line-height:1.45;
@@ -111,67 +115,109 @@
   <!-- A.Bergère : 139개의 밭 -->
   <div class="card">
     <div class="kw">139</div>
-    <div class="art">
-      <svg viewBox="0 0 220 120" fill="none" filter="url(#rough)">
-        <g stroke="#1a1a1a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <!-- 밭 격자 -->
-          <rect x="14" y="26" width="30" height="24" rx="2"/>
-          <rect x="50" y="26" width="30" height="24" rx="2"/>
-          <rect x="86" y="26" width="30" height="24" rx="2"/>
-          <rect x="122" y="26" width="30" height="24" rx="2"/>
-          <rect x="158" y="26" width="30" height="24" rx="2"/>
-          <rect x="14" y="56" width="30" height="24" rx="2"/>
-          <rect x="50" y="56" width="30" height="24" rx="2"/>
-          <rect x="122" y="56" width="30" height="24" rx="2"/>
-          <rect x="158" y="56" width="30" height="24" rx="2"/>
+    <div class="art"><img src="art/bergere.png" alt="" onerror="this.remove()">
+        
+      <svg viewBox="0 0 220 124" fill="none" filter="url(#rough)">
+        <g stroke="#1a1a1a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 비뚤배뚤한 밭들 (모서리를 살짝 넘겨 긋는다) -->
+          <path d="M12 28 Q28 25 43 27 Q45 39 44 51 Q28 54 13 52 Q11 40 12 28"/>
+          <path d="M50 25 Q66 23 81 26 Q82 38 80 50 Q65 53 50 50 Q49 37 50 25"/>
+          <path d="M126 27 Q142 24 157 27 Q158 39 156 51 Q141 54 126 51 Q125 39 126 27"/>
+          <path d="M163 30 Q178 27 192 30 Q194 42 192 53 Q177 56 163 53 Q162 41 163 30"/>
+          <path d="M14 60 Q30 57 45 60 Q46 72 44 84 Q29 87 14 84 Q13 72 14 60"/>
+          <path d="M52 58 Q67 56 82 59 Q83 71 81 83 Q66 86 51 83 Q50 70 52 58"/>
+          <path d="M128 59 Q143 57 158 60 Q159 72 157 84 Q142 87 127 84 Q126 71 128 59"/>
+          <path d="M165 62 Q180 60 194 63 Q195 74 193 85 Q178 88 164 85 Q163 73 165 62"/>
+
+          <!-- 포도나무: 세로 짧은 획 (가로선이면 공책처럼 보인다) -->
+          <g stroke-width="1.1" opacity=".5">
+            <path d="M19 33 v14 M26 32 v14 M33 32 v14 M40 33 v14"/>
+            <path d="M57 30 v14 M64 29 v14 M71 30 v14 M78 31 v14"/>
+            <path d="M132 32 v14 M139 31 v14 M146 31 v14 M153 32 v14"/>
+            <path d="M169 35 v14 M176 34 v14 M183 34 v14 M190 35 v14"/>
+            <path d="M20 65 v14 M27 64 v14 M34 64 v14 M41 65 v14"/>
+            <path d="M58 63 v14 M65 62 v14 M72 63 v14 M79 64 v14"/>
+            <path d="M134 64 v14 M141 63 v14 M148 63 v14 M155 64 v14"/>
+            <path d="M171 67 v14 M178 66 v14 M185 66 v14 M192 67 v14"/>
+          </g>
+
           <!-- 골라낸 밭 -->
-          <rect x="86" y="56" width="30" height="24" rx="2" fill="#f6d76b" stroke-width="2.6"/>
-          <!-- 포도알 -->
-          <circle cx="97" cy="66" r="3.1" fill="#8e6bb5" stroke="none"/>
-          <circle cx="105" cy="66" r="3.1" fill="#8e6bb5" stroke="none"/>
-          <circle cx="101" cy="72" r="3.1" fill="#8e6bb5" stroke="none"/>
-          <!-- 표시 화살표 -->
-          <path d="M101 94 L101 84 M97 88 L101 84 L105 88"/>
-          <!-- 이랑 -->
-          <path d="M18 33 L40 33 M18 39 L40 39 M54 33 L76 33 M54 39 L76 39
-                   M126 33 L148 33 M126 39 L148 39 M162 33 L184 33 M162 39 L184 39
-                   M18 63 L40 63 M18 69 L40 69 M54 63 L76 63 M54 69 L76 69
-                   M126 63 L148 63 M126 69 L148 69 M162 63 L184 63 M162 69 L184 69
-                   M90 33 L112 33 M90 39 L112 39" stroke-width="1.2" opacity=".55"/>
+          <path d="M88 26 Q104 23 119 26 Q121 38 119 51 Q104 54 88 51 Q87 38 88 26"
+                fill="#f6d76b" stroke-width="2.4"/>
+          <g stroke-width="1.1" opacity=".55">
+            <path d="M94 32 v13 M101 31 v13 M108 31 v13 M115 32 v13"/>
+          </g>
+
+          <!-- 돋보기: 노란 밭 위에 얹는다 -->
+          <g stroke-width="2.4">
+            <path d="M106 24 Q92 25 89 37 Q87 51 101 54 Q116 55 119 42 Q120 27 106 24"/>
+            <path d="M117 52 Q124 60 130 67"/>
+          </g>
+          <path d="M95 34 Q99 29 105 30" stroke-width="1.2" opacity=".5"/>
+
+          <!-- 포도송이: 돋보기 안에 크게 -->
+          <g stroke="none">
+            <circle cx="100" cy="38" r="3.4" fill="#8e6bb5"/>
+            <circle cx="108" cy="38" r="3.4" fill="#8e6bb5"/>
+            <circle cx="104" cy="44" r="3.4" fill="#8e6bb5"/>
+          </g>
+
+          <!-- 지평선: 땅이라는 걸 알려준다 -->
+          <path d="M6 96 Q56 91 110 94 Q162 97 212 92" stroke-width="1.2" opacity=".3"/>
         </g>
       </svg>
     </div>
-    <div class="copy">밭이 139개.
-전부 따로따로 담가봤대요.
-4년 동안.
-…그래서 뭐가 제일 맛있었냐면요,</div>
+    <div class="copy">밭이 139개래요.
+그걸 하나하나 따로 담가보고
+제일 좋은 밭만 골라냈대요.
+…그게 어디였냐면요,</div>
     <div class="who"><span>A. BERGÈRE</span><span>샹파뉴 · 프랑스</span></div>
   </div>
 
   <!-- Fleur de Miraval : 95% -->
   <div class="card">
     <div class="kw">95<small>%</small></div>
-    <div class="art">
-      <svg viewBox="0 0 220 120" fill="none" filter="url(#rough2)">
-        <g stroke="#1a1a1a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <div class="art"><img src="art/miraval.png" alt="" onerror="this.remove()">
+        
+      <svg viewBox="0 0 220 124" fill="none" filter="url(#rough2)">
+        <g stroke="#1a1a1a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <!-- 백악 언덕 -->
-          <path d="M12 84 Q52 52 92 84" stroke-width="1.6" opacity=".5"/>
-          <path d="M64 84 Q104 46 150 84" stroke-width="1.6" opacity=".5"/>
+          <path d="M8 92 Q34 62 58 76 Q76 86 92 92" stroke-width="1.3" opacity=".4"/>
+          <path d="M150 92 Q172 66 196 78" stroke-width="1.3" opacity=".4"/>
+
+          <!-- 백악(초크) 덩어리 -->
+          <g stroke-width="1" opacity=".45">
+            <path d="M20 100 Q26 96 31 100 Q29 105 23 105 Q19 104 20 100"/>
+            <path d="M40 103 Q45 100 49 103 Q47 107 42 107 Q39 106 40 103"/>
+            <path d="M172 100 Q178 97 182 101 Q180 105 175 105 Q171 104 172 100"/>
+          </g>
+
           <!-- 플루트 잔 -->
-          <path d="M96 26 L100 66 Q110 74 120 66 L124 26 Z" fill="#f7d7de"/>
-          <path d="M110 74 L110 96"/>
-          <path d="M96 96 L124 96"/>
-          <path d="M96 26 L124 26"/>
-          <!-- 기포 -->
-          <circle cx="106" cy="52" r="1.7" fill="#1a1a1a" stroke="none"/>
-          <circle cx="114" cy="44" r="1.5" fill="#1a1a1a" stroke="none"/>
-          <circle cx="109" cy="36" r="1.3" fill="#1a1a1a" stroke="none"/>
-          <circle cx="116" cy="58" r="1.3" fill="#1a1a1a" stroke="none"/>
-          <!-- 선글라스 (셀럽 농담) -->
-          <g stroke-width="2">
-            <path d="M150 40 h13 v9 q0 4 -6.5 4 t-6.5 -4 z" fill="#1a1a1a"/>
-            <path d="M170 40 h13 v9 q0 4 -6.5 4 t-6.5 -4 z" fill="#1a1a1a"/>
-            <path d="M163 43 h7"/>
+          <path d="M96 24 Q97 46 101 64 Q105 73 111 73 Q117 72 120 63 Q123 45 124 24"
+                fill="#f7d7de" stroke-width="2.2"/>
+          <path d="M95 24 Q110 22 125 24"/>
+          <path d="M111 73 Q110 84 110 96"/>
+          <path d="M97 97 Q111 94 125 97"/>
+
+          <!-- 기포 (프레임 밖으로 빠져나간다) -->
+          <g stroke="none" fill="#1a1a1a">
+            <circle cx="106" cy="52" r="1.7"/>
+            <circle cx="114" cy="44" r="1.4"/>
+            <circle cx="108" cy="36" r="1.2"/>
+            <circle cx="116" cy="58" r="1.3"/>
+            <circle cx="112" cy="28" r="1"/>
+          </g>
+          <g stroke-width="1.1" opacity=".5">
+            <path d="M107 18 q1 -3 -1 -5"/>
+            <path d="M118 14 q1 -3 -1 -5"/>
+          </g>
+
+          <!-- 벗어놓은 선글라스: 셀럽 얘기는 잠깐 치워둔다 -->
+          <g stroke-width="1.9">
+            <path d="M150 44 Q157 42 164 44 Q165 51 159 53 Q152 54 150 48 Q149 45 150 44" fill="#1a1a1a"/>
+            <path d="M170 44 Q177 42 184 44 Q185 51 179 53 Q172 54 170 48 Q169 45 170 44" fill="#1a1a1a"/>
+            <path d="M164 45 Q167 43 170 45"/>
+            <path d="M150 45 Q145 46 142 50" stroke-width="1.5"/>
           </g>
         </g>
       </svg>
@@ -186,28 +232,49 @@
   <!-- Odyssée : 319 -->
   <div class="card">
     <div class="kw">319</div>
-    <div class="art">
-      <svg viewBox="0 0 220 120" fill="none" filter="url(#rough)">
-        <g stroke="#1a1a1a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <!-- 길 -->
-          <path d="M10 96 Q60 88 96 74 T196 44" stroke-dasharray="6 6" stroke-width="1.8" opacity=".65"/>
-          <!-- 지나온 마을 -->
-          <g opacity=".45" stroke-width="1.8">
-            <path d="M26 84 l9 -8 l9 8 v10 h-18 z"/>
-            <path d="M62 76 l9 -8 l9 8 v10 h-18 z"/>
-            <path d="M100 66 l9 -8 l9 8 v10 h-18 z"/>
+    <div class="art"><img src="art/odyssee.png" alt="" onerror="this.remove()">
+        
+      <svg viewBox="0 0 220 124" fill="none" filter="url(#rough)">
+        <g stroke="#1a1a1a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 언덕 -->
+          <path d="M6 104 Q40 88 72 96 Q104 104 138 88 Q170 74 206 84"
+                stroke-width="1.2" opacity=".35"/>
+          <!-- 걸어온 길 -->
+          <path d="M10 100 Q42 94 66 84 Q92 74 116 64 Q140 54 168 46 Q184 42 198 40"
+                stroke-dasharray="1 7" stroke-width="2" opacity=".6"/>
+
+          <!-- 지나온 마을 (흐리게) -->
+          <g opacity=".35" stroke-width="1.6">
+            <path d="M22 88 Q30 79 39 88 M24 88 Q24 96 25 97 Q31 98 37 97 Q38 96 37 88"/>
+            <path d="M58 78 Q66 69 75 78 M60 78 Q60 86 61 87 Q67 88 73 87 Q74 86 73 78"/>
+            <path d="M96 68 Q104 59 113 68 M98 68 Q98 76 99 77 Q105 78 111 77 Q112 76 111 68"/>
           </g>
+
           <!-- 올해 마을 -->
-          <path d="M140 58 l11 -10 l11 10 v12 h-22 z" fill="#f6d76b" stroke-width="2.6"/>
-          <path d="M147 64 h8 v6 h-8 z" stroke-width="1.5"/>
+          <path d="M134 60 Q148 46 162 60" stroke-width="2.3"/>
+          <path d="M137 60 Q136 74 138 76 Q148 78 159 76 Q161 74 159 60 Q148 58 137 60"
+                fill="#f6d76b" stroke-width="2.3"/>
+          <path d="M144 68 Q148 66 152 68 Q153 73 152 76 Q148 77 144 76 Q143 71 144 68"
+                stroke-width="1.4"/>
+
           <!-- 깃발 -->
-          <path d="M151 48 L151 32"/>
-          <path d="M151 32 L167 37 L151 42" fill="#e0745f" stroke-width="1.8"/>
-          <!-- 앞으로 갈 마을 -->
-          <g opacity=".28" stroke-dasharray="3 3" stroke-width="1.8">
-            <path d="M178 48 l8 -7 l8 7 v9 h-16 z"/>
+          <path d="M148 46 Q147 38 148 29"/>
+          <path d="M148 29 Q157 31 165 34 Q157 38 148 40" fill="#e0745f" stroke-width="1.6"/>
+
+          <!-- 앞으로 갈 마을 (점선, 아직 안 감) -->
+          <g opacity=".3" stroke-dasharray="2.5 3.5" stroke-width="1.6">
+            <path d="M178 48 Q186 40 194 48 M180 48 Q180 56 181 57 Q187 58 192 57 Q193 56 192 48"/>
           </g>
-          <text x="186" y="80" font-family="Gaegu,sans-serif" font-size="11" fill="#9a9a9a" stroke="none">…</text>
+
+          <!-- 가방 든 사람 -->
+          <g stroke-width="1.8">
+            <circle cx="120" cy="86" r="4.2"/>
+            <path d="M120 90 Q120 98 120 102"/>
+            <path d="M120 93 Q115 95 112 97 M120 94 Q125 95 128 97"/>
+            <path d="M120 102 Q116 108 114 112 M120 102 Q124 108 126 112"/>
+            <path d="M128 97 Q128 103 128 105 Q133 106 136 105 Q136 100 135 97 Q131 96 128 97"
+                  stroke-width="1.5"/>
+          </g>
         </g>
       </svg>
     </div>
@@ -221,26 +288,51 @@
   <!-- Verónica Ortega : 11.2도 -->
   <div class="card">
     <div class="kw">11.2<small>°</small></div>
-    <div class="art">
-      <svg viewBox="0 0 220 120" fill="none" filter="url(#rough2)">
-        <g stroke="#1a1a1a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <!-- 산 -->
-          <path d="M14 90 L52 44 L78 74 L98 56 L128 90 Z" stroke-width="1.8" opacity=".5"/>
-          <!-- 늙은 포도나무 -->
-          <path d="M158 92 L158 66"/>
-          <path d="M158 72 Q146 62 140 50 M158 70 Q172 60 180 50 M158 78 Q168 72 176 68"/>
-          <path d="M150 92 q8 4 16 0" stroke-width="1.6"/>
-          <!-- 잔 (옅은 레드) -->
-          <path d="M40 56 q0 18 14 20 q14 -2 14 -20 z" fill="#efb3ae"/>
-          <path d="M54 76 L54 92 M44 92 L64 92"/>
-          <path d="M40 56 L68 56"/>
-          <!-- 온도 표시 -->
-          <g stroke-width="1.7" opacity=".8">
-            <path d="M92 34 L100 34 M96 30 L96 38"/>
-            <path d="M104 34 q6 -6 12 0" />
+    <div class="art"><img src="art/ortega.png" alt="" onerror="this.remove()">
+        
+      <svg viewBox="0 0 220 124" fill="none" filter="url(#rough2)">
+        <g stroke="#1a1a1a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 비에르소 산: 낮게 뒤로 물린다 (잔과 안 겹치게) -->
+          <path d="M10 40 Q26 22 40 34 Q52 24 64 38" stroke-width="1.2" opacity=".3"/>
+
+          <!-- 100년 고목: 옹이지고 굵은 줄기 -->
+          <path d="M148 104 Q142 92 147 80 Q150 72 145 62 Q143 55 148 48"
+                stroke-width="3.4"/>
+          <path d="M146 62 Q132 56 124 44 Q120 38 121 32" stroke-width="2.4"/>
+          <path d="M147 56 Q162 50 172 38 Q176 32 176 26" stroke-width="2.4"/>
+          <path d="M147 74 Q160 72 168 64" stroke-width="1.8"/>
+          <path d="M148 86 Q136 84 128 78" stroke-width="1.8"/>
+          <!-- 잔가지 -->
+          <g stroke-width="1.3" opacity=".65">
+            <path d="M121 34 Q117 29 113 27 M121 34 Q125 29 127 25"/>
+            <path d="M176 29 Q173 24 169 22 M176 29 Q181 26 184 23"/>
+            <path d="M168 65 Q171 60 174 58"/>
+            <path d="M128 79 Q125 74 122 72"/>
           </g>
-          <circle cx="140" cy="34" r="4.5" stroke-width="1.7"/>
-          <path d="M140 29.5 v-4 M140 38.5 v4 M135.5 34 h-4 M144.5 34 h4" stroke-width="1.4" opacity=".6"/>
+          <!-- 옹이 -->
+          <path d="M144 88 q4 -2 6 1" stroke-width="1.2" opacity=".55"/>
+          <path d="M146 70 q4 -2 5 1" stroke-width="1.2" opacity=".55"/>
+          <!-- 땅 -->
+          <path d="M132 105 Q148 109 164 105" stroke-width="1.5" opacity=".6"/>
+
+          <!-- 잔: 색이 옅다 (레드인데 로제에 가깝다) -->
+          <path d="M32 54 Q33 72 42 81 Q49 87 56 81 Q65 72 66 54"
+                fill="#efb3ae" stroke-width="2.3"/>
+          <path d="M31 54 Q49 51 67 54"/>
+          <path d="M49 84 Q48 95 48 104"/>
+          <path d="M34 105 Q49 102 64 105"/>
+
+          <!-- 차갑게: 아이스 버킷 (와인에 얼음을 넣지 않는다) -->
+          <g stroke-width="1.9">
+            <path d="M84 66 Q84 84 88 96 Q96 100 105 96 Q109 84 109 66"/>
+            <path d="M82 66 Q96 63 111 66"/>
+            <path d="M92 63 Q92 52 94 44 Q94 40 96 38 Q99 38 100 42 Q101 52 101 63"
+                  stroke-width="1.6"/>
+            <path d="M93 47 Q96 46 100 47" stroke-width="1.3" opacity=".6"/>
+          </g>
+          <g stroke-width="1.2" opacity=".5">
+            <path d="M87 72 Q90 70 93 72 M101 76 Q104 74 106 76"/>
+          </g>
         </g>
       </svg>
     </div>
@@ -266,8 +358,8 @@
       <div class="w"><b>Le Clos Extra Brut 2018</b><span>뫼니에</span></div>
       <div class="w"><b>Terres Blanches BdB Brut Nature</b><span>도사지 0</span></div>
     </div>
-    <div class="note">139개 구획을 2014~2018년 전부 따로 양조한 뒤,
-그 데이터로 최상 구획만 골라 만든 싱글 플롯 레인지.
+    <div class="note">45ha를 139개 구획으로 나눠 관리합니다.
+구획별로 따로 양조해 본 뒤 최상 구획만 골라 만든 싱글 플롯 레인지.
 Les Peignottes는 1920년 식재분 포함 · 3,376병.</div>
     <div class="qr"><img src="qr/bergere.png" alt="QR"><div>QR을 찍으면<br>와인별 상세와 가격</div></div>
   </div>
