@@ -19,11 +19,11 @@
 
   .sheet{
     width:210mm; min-height:297mm;
-    margin:0 auto; padding:9mm 8mm;
+    margin:0 auto; padding:9mm 6mm;
     background:#fff;
     display:flex; flex-wrap:wrap;
     align-content:flex-start;
-    gap:5mm;
+    gap:4mm;
   }
 
   .card{
@@ -46,26 +46,29 @@
   .kw{
     font-family:'Gaegu',sans-serif;
     font-weight:700;
-    font-size:19mm; line-height:.95;
+    font-size:15mm; line-height:.95;
     letter-spacing:-.02em;
-    margin:5mm 0 0;
+    margin:3mm 0 0;
   }
   .kw small{font-size:.42em; vertical-align:super; margin-left:.5mm;}
 
-  .art{ flex:1; display:flex; align-items:center; justify-content:center; margin:1mm 0;
-        position:relative; min-height:0;}
-  .art svg{width:100%; height:100%; max-height:34mm;}
+  /* 그림칸: 높이를 고정해 아래 카피를 덮지 않게 한다 */
+  .art{ flex:0 0 29mm; height:29mm; overflow:hidden;
+        display:flex; align-items:center; justify-content:center; margin:1.5mm 0;}
+  .art svg{width:100%; height:100%;}
   /* 생성 이미지가 들어오면 SVG 대신 그걸 쓴다 */
-  .art img{max-width:100%; max-height:36mm; object-fit:contain;}
+  .art img{max-width:100%; max-height:100%; object-fit:contain;}
   .art:has(img) svg{display:none;}
 
   .copy{
-    font-size:5.4mm; line-height:1.45;
+    font-size:4.9mm; line-height:1.42;
     white-space:pre-line;
-    margin-bottom:1mm;
+    flex:1; min-height:0;
   }
   .who{
-    font-size:3.6mm; color:#8a8a8a;
+    /* 손글씨 폰트엔 È·É 글리프가 없어 라틴 악센트가 깨진다 */
+    font-family:'Malgun Gothic','맑은 고딕',sans-serif;
+    font-size:3.1mm; color:#8a8a8a; letter-spacing:.02em;
     border-top:1px solid #e6e6e6; padding-top:1.5mm;
     display:flex; justify-content:space-between; align-items:baseline;
   }
