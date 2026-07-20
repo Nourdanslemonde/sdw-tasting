@@ -1,0 +1,227 @@
+<meta charset="utf-8">
+<title>시음회 텐트카드 · 와이너리 4종</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Dokdo&display=swap" rel="stylesheet">
+<style>
+  /* 접선 기준 2행이 A4에 들어가는 최대 높이: (297-18-6)/2 = 136.5 → 패널 68mm */
+  :root{ --w:90mm; --h:68mm; --ink:#1a1a1a; --gold:#b08a3c; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#eeece8;}
+  body{font-family:'Gamja Flower','Malgun Gothic',cursive;color:var(--ink);}
+
+  .sheet{ width:210mm; min-height:297mm; margin:0 auto;
+          padding:9mm 6mm; background:#fff;
+          display:flex; flex-wrap:wrap; align-content:flex-start; gap:6mm 4mm; }
+
+  /* 접기 전 한 조각 = 패널 2장, 가운데가 접선 */
+  .piece{ width:var(--w); height:calc(var(--h) * 2); position:relative; }
+  .fold{ position:absolute; left:0; right:0; top:var(--h);
+         border-top:1px dashed #c9c9c9; }
+
+  .panel{ width:var(--w); height:var(--h); border:1px dashed #e2e2e2;
+          padding:4.5mm 5mm 3.5mm; background:#fff; overflow:hidden;
+          display:flex; flex-direction:column; }
+  .panel.flip{ transform:rotate(180deg); }
+
+  .top{ display:flex; justify-content:space-between; align-items:baseline;
+        flex:0 0 auto; }
+  .top .nm{ font-size:4.8mm; }
+  .top .loc{ font-family:'Malgun Gothic',sans-serif; font-size:2.5mm; color:#a5a5a5; }
+
+  .mid{ display:flex; align-items:center; gap:2.5mm; margin-top:.6mm; flex:0 0 auto; }
+  .mid .left{ flex:1; min-width:0; }
+  .kw{ font-family:'Dokdo',cursive; font-size:10mm; line-height:.88; color:var(--gold); }
+  .kw small{ font-size:.36em; vertical-align:super; }
+  .hook{ font-size:3.6mm; line-height:1.26; margin-top:.5mm; }
+  .art{ width:18mm; height:18mm; object-fit:contain; flex:0 0 18mm; }
+
+  /* 와인 목록: 이름과 빈티지만. 상세는 QR로 넘긴다 */
+  .wines{ flex:1 1 auto; min-height:0; overflow:hidden;
+          margin-top:1mm; border-top:1px solid #efefef; padding-top:1mm;
+          font-family:'Malgun Gothic',sans-serif; }
+  .w{ display:flex; justify-content:space-between; gap:2mm;
+      font-size:3.1mm; line-height:1.36; }
+  .w b{ font-weight:600; }
+  .w span{ color:var(--gold); white-space:nowrap; }
+  .note{ font-size:2.7mm; color:#9a9a9a; line-height:1.5; margin-top:1mm; }
+
+  .foot{ display:flex; align-items:center; gap:2.5mm; flex:0 0 auto; margin-top:.5mm; }
+  .qr{ width:11.5mm; height:11.5mm; flex:0 0 11.5mm; }
+  .cta{ font-family:'Malgun Gothic',sans-serif; font-size:2.6mm;
+        color:#8a8a8a; line-height:1.4; }
+
+  @media print{
+    html,body{background:#fff;}
+    .sheet{margin:0;page-break-after:always;}
+    .sheet:last-of-type{page-break-after:auto;}
+    @page{size:A4;margin:0;}
+  }
+</style>
+
+<div class="sheet">
+  <div class="piece">
+    <div class="panel flip">
+      <div class="top"><span class="nm">A. Bergère</span><span class="loc">샹파뉴 · 발레 뒤 프티 모랭</span></div>
+      <div class="mid">
+        <div class="left">
+          <div class="kw">139<small></small></div>
+          <div class="hook">밭이 139개래요.<br>제일 좋은 밭만 골라냈대요.</div>
+        </div>
+        <img class="art" src="art/bergere.png" alt="">
+      </div>
+      <div class="wines">
+        <div class="w"><b>레 뻬뇨뜨 엑스트라 브뤼</b><span>2017</span></div>
+        <div class="w"><b>레 빈느 드 뉘 엑스트라 브뤼</b><span>2019</span></div>
+        <div class="w"><b>르 끌로 엑스트라 브뤼</b><span>2018</span></div>
+        <div class="w"><b>떼르 블랑쉬 블랑 드 블랑</b><span>NV</span></div>
+      </div>
+      <div class="foot">
+        <img class="qr" src="qr/bergere.png" alt="">
+        <div class="cta">QR을 찍으면<br>와인별 상세와 가격</div>
+      </div>
+    </div>
+    <div class="fold"></div>
+    <div class="panel ">
+      <div class="top"><span class="nm">A. Bergère</span><span class="loc">샹파뉴 · 발레 뒤 프티 모랭</span></div>
+      <div class="mid">
+        <div class="left">
+          <div class="kw">139<small></small></div>
+          <div class="hook">밭이 139개래요.<br>제일 좋은 밭만 골라냈대요.</div>
+        </div>
+        <img class="art" src="art/bergere.png" alt="">
+      </div>
+      <div class="wines">
+        <div class="w"><b>레 뻬뇨뜨 엑스트라 브뤼</b><span>2017</span></div>
+        <div class="w"><b>레 빈느 드 뉘 엑스트라 브뤼</b><span>2019</span></div>
+        <div class="w"><b>르 끌로 엑스트라 브뤼</b><span>2018</span></div>
+        <div class="w"><b>떼르 블랑쉬 블랑 드 블랑</b><span>NV</span></div>
+      </div>
+      <div class="foot">
+        <img class="qr" src="qr/bergere.png" alt="">
+        <div class="cta">QR을 찍으면<br>와인별 상세와 가격</div>
+      </div>
+    </div>
+  </div>
+  <div class="piece">
+    <div class="panel flip">
+      <div class="top"><span class="nm">Fleur de Miraval</span><span class="loc">샹파뉴 · 코트 데 블랑</span></div>
+      <div class="mid">
+        <div class="left">
+          <div class="kw">95<small>%</small></div>
+          <div class="hook">네, 그 브래드 피트 맞아요.<br>근데 포도가 진짜 좋아요.</div>
+        </div>
+        <img class="art" src="art/miraval.png" alt="">
+      </div>
+      <div class="wines">
+        <div class="w"><b>프티 플뢰르 로제 (BA19)</b><span>NV</span></div>
+        <div class="note">르 메닐 그랑 크뤼 샤르도네 95%<br>Wine Spectator 93점 · 2023 Top 100 #99위<br>★★★ Le Calandre(이탈리아) 와인리스트 등재</div>
+      </div>
+      <div class="foot">
+        <img class="qr" src="qr/miraval.png" alt="">
+        <div class="cta">QR을 찍으면<br>와인별 상세와 가격</div>
+      </div>
+    </div>
+    <div class="fold"></div>
+    <div class="panel ">
+      <div class="top"><span class="nm">Fleur de Miraval</span><span class="loc">샹파뉴 · 코트 데 블랑</span></div>
+      <div class="mid">
+        <div class="left">
+          <div class="kw">95<small>%</small></div>
+          <div class="hook">네, 그 브래드 피트 맞아요.<br>근데 포도가 진짜 좋아요.</div>
+        </div>
+        <img class="art" src="art/miraval.png" alt="">
+      </div>
+      <div class="wines">
+        <div class="w"><b>프티 플뢰르 로제 (BA19)</b><span>NV</span></div>
+        <div class="note">르 메닐 그랑 크뤼 샤르도네 95%<br>Wine Spectator 93점 · 2023 Top 100 #99위<br>★★★ Le Calandre(이탈리아) 와인리스트 등재</div>
+      </div>
+      <div class="foot">
+        <img class="qr" src="qr/miraval.png" alt="">
+        <div class="cta">QR을 찍으면<br>와인별 상세와 가격</div>
+      </div>
+    </div>
+  </div>
+  <div class="piece">
+    <div class="panel flip">
+      <div class="top"><span class="nm">Odyssée 319</span><span class="loc">샹파뉴 · 아비즈</span></div>
+      <div class="mid">
+        <div class="left">
+          <div class="kw">319<small></small></div>
+          <div class="hook">마을이 319개래요.<br>1년에 딱 한 곳씩 갈 거래요.</div>
+        </div>
+        <img class="art" src="art/odyssee.png" alt="">
+      </div>
+      <div class="wines">
+        <div class="w"><b>주르 4, 마뢰이 쉬르 아이</b><span>NV</span></div>
+        <div class="w"><b>그랑 크뤼 밀레짐 블랑 드 블랑</b><span>2017</span></div>
+        <div class="w"><b>오디세이 로제</b><span>NV</span></div>
+        <div class="w"><b>그랑 크뤼 브뤼 블랑 드 블랑</b><span>NV</span></div>
+      </div>
+      <div class="foot">
+        <img class="qr" src="qr/odyssee.png" alt="">
+        <div class="cta">QR을 찍으면<br>와인별 상세와 가격</div>
+      </div>
+    </div>
+    <div class="fold"></div>
+    <div class="panel ">
+      <div class="top"><span class="nm">Odyssée 319</span><span class="loc">샹파뉴 · 아비즈</span></div>
+      <div class="mid">
+        <div class="left">
+          <div class="kw">319<small></small></div>
+          <div class="hook">마을이 319개래요.<br>1년에 딱 한 곳씩 갈 거래요.</div>
+        </div>
+        <img class="art" src="art/odyssee.png" alt="">
+      </div>
+      <div class="wines">
+        <div class="w"><b>주르 4, 마뢰이 쉬르 아이</b><span>NV</span></div>
+        <div class="w"><b>그랑 크뤼 밀레짐 블랑 드 블랑</b><span>2017</span></div>
+        <div class="w"><b>오디세이 로제</b><span>NV</span></div>
+        <div class="w"><b>그랑 크뤼 브뤼 블랑 드 블랑</b><span>NV</span></div>
+      </div>
+      <div class="foot">
+        <img class="qr" src="qr/odyssee.png" alt="">
+        <div class="cta">QR을 찍으면<br>와인별 상세와 가격</div>
+      </div>
+    </div>
+  </div>
+  <div class="piece">
+    <div class="panel flip">
+      <div class="top"><span class="nm">Verónica Ortega</span><span class="loc">스페인 · 비에르소</span></div>
+      <div class="mid">
+        <div class="left">
+          <div class="kw">12<small>°</small></div>
+          <div class="hook">로마네 콩티에서 일하다가<br>스페인 산골로 가버린 사람.</div>
+        </div>
+        <img class="art" src="art/ortega.png" alt="">
+      </div>
+      <div class="wines">
+        <div class="w"><b>킨키</b><span>2023</span></div>
+        <div class="note">비에르소 코브라나 750m · 수령 70년 이상<br>적포도와 청포도를 한 밭에서 같이 발효<br>Tim Atkin MW 93점 · 14~16도로 차게</div>
+      </div>
+      <div class="foot">
+        <img class="qr" src="qr/ortega.png" alt="">
+        <div class="cta">QR을 찍으면<br>와인별 상세와 가격</div>
+      </div>
+    </div>
+    <div class="fold"></div>
+    <div class="panel ">
+      <div class="top"><span class="nm">Verónica Ortega</span><span class="loc">스페인 · 비에르소</span></div>
+      <div class="mid">
+        <div class="left">
+          <div class="kw">12<small>°</small></div>
+          <div class="hook">로마네 콩티에서 일하다가<br>스페인 산골로 가버린 사람.</div>
+        </div>
+        <img class="art" src="art/ortega.png" alt="">
+      </div>
+      <div class="wines">
+        <div class="w"><b>킨키</b><span>2023</span></div>
+        <div class="note">비에르소 코브라나 750m · 수령 70년 이상<br>적포도와 청포도를 한 밭에서 같이 발효<br>Tim Atkin MW 93점 · 14~16도로 차게</div>
+      </div>
+      <div class="foot">
+        <img class="qr" src="qr/ortega.png" alt="">
+        <div class="cta">QR을 찍으면<br>와인별 상세와 가격</div>
+      </div>
+    </div>
+  </div>
+</div>

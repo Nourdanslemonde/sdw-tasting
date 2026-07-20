@@ -16,16 +16,29 @@
   body{padding:0 0 60px;}
   a{color:inherit;}
 
-  header{padding:34px 22px 20px;border-bottom:1px solid var(--line);}
-  header .kicker{font-family:'Gaegu',sans-serif;color:var(--gold);font-size:15px;letter-spacing:.06em;}
-  header h1{font-size:23px;font-weight:500;margin:8px 0 6px;line-height:1.35;}
-  header p{color:var(--dim);font-size:13.5px;line-height:1.65;margin:0;font-weight:300;}
+  header{padding:44px 22px 26px;border-bottom:1px solid var(--line);}
+  header .kicker{font-family:'Gaegu',sans-serif;color:var(--gold);
+    font-size:16px;letter-spacing:.1em;}
+  header h1{
+    font-size:clamp(34px,10.5vw,46px);
+    font-weight:500;margin:12px 0 14px;line-height:1.18;
+    letter-spacing:-.02em;text-wrap:balance;
+  }
+  header h1 em{font-style:normal;color:var(--gold);}
+  header p{color:var(--dim);font-size:14px;line-height:1.7;margin:0;font-weight:300;}
 
-  nav{display:flex;gap:8px;overflow-x:auto;padding:14px 22px;
-    border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch;}
-  nav a{flex:0 0 auto;font-family:'Gaegu',sans-serif;font-size:15px;
-    padding:7px 13px;border:1px solid var(--line);border-radius:20px;
-    text-decoration:none;color:var(--dim);white-space:nowrap;}
+  /* 생산자 4곳 — 로고와 함께 */
+  nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 22px;
+    border-bottom:1px solid var(--line);}
+  nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;min-height:74px;padding:12px 8px;
+    border:1px solid var(--line);border-radius:10px;
+    text-decoration:none;color:var(--dim);background:#171412;}
+  nav a img{height:26px;width:auto;max-width:100%;object-fit:contain;
+    /* 원본이 검정 로고라 다크 배경에서 보이도록 반전 */
+    filter:brightness(0) invert(1);opacity:.9;}
+  nav a span{font-family:'Gaegu',sans-serif;font-size:13.5px;
+    text-align:center;line-height:1.25;}
 
   .house{padding:30px 22px 6px;scroll-margin-top:12px;}
   .house .kw{font-family:'Gaegu',sans-serif;font-weight:700;font-size:44px;
@@ -101,16 +114,16 @@
 
 <header>
   <div class="kicker">오늘의 시음</div>
-  <h1>아직 가이드가<br>따라오지 못한 생산자들</h1>
+  <h1>아직 가이드가<br><em>따라오지 못한</em><br>생산자들</h1>
   <p>샹파뉴 세 곳과 비에르소 한 곳. 네 곳 모두 본토의 평론은 얇지만,
      밭과 사람에서 답이 나오는 집들입니다.</p>
 </header>
 
 <nav>
-  <a href="#bergere">A. Bergère</a>
-  <a href="#miraval">Fleur de Miraval</a>
-  <a href="#odyssee">Odyssée 319</a>
-  <a href="#ortega">Verónica Ortega</a>
+  <a href="#bergere"><img src="logo/bergere.png" alt="" onerror="this.remove()"><span>A. Bergère</span></a>
+  <a href="#miraval"><img src="logo/miraval.png" alt="" onerror="this.remove()"><span>Fleur de Miraval</span></a>
+  <a href="#odyssee"><img src="logo/odyssee.png" alt="" onerror="this.remove()"><span>Odyssée 319</span></a>
+  <a href="#ortega"><img src="logo/ortega.png" alt="" onerror="this.remove()"><span>Verónica Ortega</span></a>
 </nav>
 
 <!-- ================= A. BERGÈRE ================= -->
@@ -135,7 +148,6 @@
     <div><div class="t">프랑스</div><div class="v">유통은 넓지만 주요 가이드 평론은 확인되지 않음.
       에페르네 부티크 기반의 존재감.</div></div>
   </div>
-  <span class="badge none">미슐랭 3스타 온리스트 없음</span>
 </section>
 
 <div class="wine" id="FRAE011">
@@ -257,7 +269,6 @@
     <div><div class="t">프랑스</div><div class="v"><b>Gault&amp;Millau</b>가 큐베별로 평가합니다 —
       밀레짐 2017 · 로제 90, Jour 4 89, 브뤼 87.</div></div>
   </div>
-  <span class="badge none">미슐랭 3스타 온리스트 없음</span>
 </section>
 
 <div class="wine" id="FROD005">
