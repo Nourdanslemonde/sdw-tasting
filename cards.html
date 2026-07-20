@@ -73,11 +73,14 @@
     display:flex; justify-content:space-between; align-items:baseline;
   }
 
-  /* ---- 뒷면 ---- */
-  .back{ justify-content:flex-start; }
+  /* ---- 뒷면 ----
+     프랑스어 고유명사(Rosé·Millésime·Aÿ·Péters)가 많다.
+     손글씨 폰트엔 소문자 악센트 글리프가 없어 □로 깨지므로 정보용 폰트를 쓴다. */
+  .back{ justify-content:flex-start;
+         font-family:'Malgun Gothic','맑은 고딕',sans-serif; }
   .back h3{
-    font-size:6mm; margin:4mm 0 1mm; font-weight:700;
-    font-family:'Gaegu',sans-serif;
+    font-size:5.4mm; margin:4mm 0 1mm; font-weight:700;
+    letter-spacing:-.01em;
   }
   .back .sub{font-size:3.6mm;color:#888;margin-bottom:2.5mm;}
   .wines{font-size:3.9mm; line-height:1.5; flex:1;}
@@ -94,7 +97,9 @@
 
   @media print{
     html,body{background:#fff;}
-    .sheet{margin:0;padding:9mm 8mm;page-break-after:always;}
+    /* 여백·간격은 화면과 동일해야 한 장에 4칸이 들어간다 (95×2+4=194 ≤ 198) */
+    .sheet{margin:0;padding:9mm 6mm;gap:4mm;page-break-after:always;}
+    .sheet:last-of-type{page-break-after:auto;}
     .card{border:1px dashed #e3e3e3;}
     @page{size:A4;margin:0;}
   }
@@ -349,8 +354,22 @@
 </div>
 
 
-<!-- ============ 뒷면 (앞면과 같은 순서 · 양면인쇄 시 좌우반전 주의) ============ -->
+<!-- ============ 뒷면 (양면인쇄 '긴 쪽 넘김' 기준으로 좌우 반전 배치됨) ============ -->
 <div class="sheet">
+
+  <div class="card back">
+    <h3>Fleur de Miraval</h3>
+    <div class="sub">로제만 만드는 샴페인 메종 · 2020년 출시</div>
+    <div class="wines">
+      <div class="w"><b>Petite Fleur Rosé (BA19)</b><span>NV</span></div>
+    </div>
+    <div class="note">코트 데 블랑 르 메닐 쉬르 오제 그랑 크뤼 샤르도네 95%
++ 피노 누아 5%(세니에). 도사지 4.5g/L.
+Champagne Pierre Péters 6대 당주 로돌프 페테르가 양조.
+Wine Spectator 93점 · 2023 Top 100 #99위.
+★★★ Le Calandre(이탈리아) 와인리스트 등재 — €202.</div>
+    <div class="qr"><img src="qr/miraval.png" alt="QR"><div>QR을 찍으면<br>와인별 상세와 가격</div></div>
+  </div>
 
   <div class="card back">
     <h3>A. Bergère</h3>
@@ -368,17 +387,17 @@ Les Peignottes는 1920년 식재분 포함 · 3,376병.</div>
   </div>
 
   <div class="card back">
-    <h3>Fleur de Miraval</h3>
-    <div class="sub">로제만 만드는 샴페인 메종 · 2020년 출시</div>
+    <h3>Verónica Ortega</h3>
+    <div class="sub">비에르소 · 2010년 첫 빈티지</div>
     <div class="wines">
-      <div class="w"><b>Petite Fleur Rosé (BA19)</b><span>NV</span></div>
+      <div class="w"><b>Kinki 2023</b><span>필드 블렌드</span></div>
     </div>
-    <div class="note">코트 데 블랑 르 메닐 쉬르 오제 그랑 크뤼 샤르도네 95%
-+ 피노 누아 5%(세니에). 도사지 4.5g/L.
-Champagne Pierre Péters 6대 당주 로돌프 페테르가 양조.
-Wine Spectator 93점 · 2023 Top 100 #99위.
-★★★ Le Calandre(이탈리아) 와인리스트 등재 — €202.</div>
-    <div class="qr"><img src="qr/miraval.png" alt="QR"><div>QR을 찍으면<br>와인별 상세와 가격</div></div>
+    <div class="note">코브라나 750m 고지, 분해된 블루 슬레이트.
+적포도와 청포도를 한 밭에서 같이 수확해 함께 발효(전방 100%),
+800L 점토 앰포라에서 8~9개월. 수령 70년 이상.
+Tim Atkin MW 93점(2019 빈티지).
+14~16도로 살짝 차게 서빙 권장.</div>
+    <div class="qr"><img src="qr/ortega.png" alt="QR"><div>QR을 찍으면<br>와인별 상세와 가격</div></div>
   </div>
 
   <div class="card back">
@@ -395,20 +414,6 @@ Wine Spectator 93점 · 2023 Top 100 #99위.
 Jour 4는 피노 누아 65% — 이 집이 낸 뜻밖의 큐베.
 Gault&amp;Millau 87~90점.</div>
     <div class="qr"><img src="qr/odyssee.png" alt="QR"><div>QR을 찍으면<br>와인별 상세와 가격</div></div>
-  </div>
-
-  <div class="card back">
-    <h3>Verónica Ortega</h3>
-    <div class="sub">비에르소 · 2010년 첫 빈티지</div>
-    <div class="wines">
-      <div class="w"><b>Kinki 2023</b><span>필드 블렌드</span></div>
-    </div>
-    <div class="note">코브라나 750m 고지, 분해된 블루 슬레이트.
-적포도와 청포도를 한 밭에서 같이 수확해 함께 발효(전방 100%),
-800L 점토 앰포라에서 8~9개월. 수령 70년 이상.
-Tim Atkin MW 93점(2019 빈티지).
-14~16도로 살짝 차게 서빙 권장.</div>
-    <div class="qr"><img src="qr/ortega.png" alt="QR"><div>QR을 찍으면<br>와인별 상세와 가격</div></div>
   </div>
 
 </div>
