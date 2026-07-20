@@ -1,0 +1,122 @@
+<meta charset="utf-8">
+<title>LAST ORDER vol.1 · 포스터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Dokdo&family=Noto+Serif+KR:wght@200;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#12100e; --ink:#efe9e2; --dim:#9b9089; --gold:#c8a561; --line:#2f2925; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#3a3632;}
+  .poster{
+    width:210mm; height:297mm; margin:0 auto; position:relative;
+    background:var(--bg); color:var(--ink); overflow:hidden;
+    font-family:'Noto Serif KR',serif;
+    padding:20mm 18mm 16mm;
+    display:flex; flex-direction:column;
+  }
+  /* 위아래 얇은 금선 */
+  .poster::before,.poster::after{
+    content:''; position:absolute; left:18mm; right:18mm; height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:.5;
+  }
+  .poster::before{ top:13mm; }
+  .poster::after{ bottom:11mm; }
+
+  .series{ display:flex; align-items:baseline; gap:3mm;
+           font-family:'Dokdo',cursive; color:var(--gold); }
+  .series b{ font-size:9mm; letter-spacing:.06em; font-weight:400; }
+  .series i{ font-style:normal; font-size:5mm; color:var(--dim); letter-spacing:.14em; }
+
+  h1{ font-size:27mm; line-height:1.12; font-weight:200; margin:7mm 0 0;
+      letter-spacing:-.03em; }
+  h1 em{ font-style:normal; font-weight:600; color:var(--gold); }
+
+  .lead{ font-size:4.1mm; line-height:1.85; color:var(--dim); font-weight:200;
+         margin-top:5mm; max-width:118mm; }
+
+  .arts{ display:flex; justify-content:space-between; gap:3mm; margin:9mm 0 0; }
+  /* 원본은 흰 바탕에 검은 선.
+     invert로 선을 희게 만들고, screen 혼합으로 검게 변한 바탕을 떨어뜨린다. */
+  .arts img{ width:38mm; height:38mm; object-fit:contain;
+             filter:invert(1); mix-blend-mode:screen; opacity:.9; }
+
+  .houses{ display:flex; justify-content:space-between; gap:3mm;
+           margin-top:6mm; padding-top:5mm; border-top:1px solid var(--line); }
+  .h{ flex:1; text-align:center; display:flex; flex-direction:column;
+      align-items:center; gap:2mm; }
+  .h img{ height:8mm; max-width:100%; object-fit:contain;
+          filter:brightness(0) invert(1); opacity:.75; }
+  .h span{ font-size:3.2mm; letter-spacing:.01em; }
+  .h em{ font-style:normal; font-size:2.7mm; color:#6f6862; }
+
+  .spacer{ flex:1; }
+
+  .info{ display:flex; align-items:flex-end; justify-content:space-between;
+         gap:8mm; padding-top:6mm; border-top:1px solid var(--line); }
+  .when{ font-family:'Gamja Flower',cursive; }
+  .when .d{ font-size:9mm; line-height:1.15; }
+  .when .t{ font-size:6.6mm; color:var(--gold); margin-top:1mm; }
+  .when .v{ font-size:6.6mm; margin-top:1.5mm; }
+  .when .v .en{ font-family:'Noto Serif KR',serif; font-size:.62em; font-weight:400;
+                color:var(--gold); letter-spacing:.14em; margin-left:1mm; }
+  .when .addr{ font-family:'Noto Serif KR',serif; font-size:3.3mm; font-weight:200;
+               color:var(--dim); margin-top:1.6mm; letter-spacing:.01em; }
+  .when .n{ font-family:'Noto Serif KR',serif; font-size:3.2mm; font-weight:200;
+            color:#6f6862; margin-top:2.4mm; letter-spacing:.01em; }
+  .qr{ text-align:center; }
+  .qr img{ width:26mm; height:26mm; background:#fff; padding:1.5mm; border-radius:1.5mm; }
+  .qr div{ font-family:'Gamja Flower',cursive; font-size:3.3mm;
+           color:var(--dim); margin-top:2mm; line-height:1.4; }
+
+  .by{ position:absolute; left:18mm; bottom:5mm;
+       font-size:2.9mm; color:#5d5651; letter-spacing:.1em; }
+
+  @media print{
+    html,body{background:#fff;}
+    .poster{margin:0;}
+    @page{size:A4;margin:0;}
+  }
+</style>
+
+<div class="poster">
+  <div class="series"><b>LAST ORDER</b><i>vol.1</i></div>
+
+  <h1>가이드는<br><em>아직,</em></h1>
+
+  <p class="lead">샹파뉴 세 곳과 비에르소 한 곳.<br>
+    가이드가 아직 따라오지 못한 생산자들입니다.<br>
+    본토의 평론은 얇지만, 밭과 사람에서 답이 나오는 집들.<br>
+    영업이 끝난 뒤, 열 종을 편하게 여세요.</p>
+
+  <div class="arts">
+    <img src="art/bergere.png" alt="">
+    <img src="art/miraval.png" alt="">
+    <img src="art/odyssee.png" alt="">
+    <img src="art/ortega.png" alt="">
+  </div>
+
+  <div class="houses">
+    <div class="h"><img src="logo/bergere.png" alt=""><span>A. Bergère</span><em>샹파뉴</em></div>
+    <div class="h"><img src="logo/miraval.png" alt=""><span>Fleur de Miraval</span><em>샹파뉴</em></div>
+    <div class="h"><img src="logo/odyssee.png" alt=""><span>Odyssée 319</span><em>샹파뉴</em></div>
+    <div class="h"><img src="logo/ortega.png" alt=""><span>Verónica Ortega</span><em>비에르소</em></div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="info">
+    <div class="when">
+      <div class="d">2026. 7. 20 (월)</div>
+      <div class="t">밤 10시부터</div>
+      <div class="v">마테르 <span class="en">MATER</span></div>
+      <div class="addr">서울 강남구 언주로154길 16 B1</div>
+      <div class="n">Free Flow · 초대받은 분에 한합니다</div>
+    </div>
+    <div class="qr">
+      <img src="qr/all.png" alt="">
+      <div>와인 열 종<br>상세 노트</div>
+    </div>
+  </div>
+
+  <div class="by">SHINDONG WINE</div>
+</div>
